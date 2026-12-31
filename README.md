@@ -20,7 +20,7 @@ flowchart LR
 ```
 
 - [Mapa do processo](docs/mapa-do-processo.md): As-Is, To-Be e tabela de exceções
-- [Perguntas de entrevista](docs/entrevista.md)
+- [Perguntas sobre o projeto](docs/perguntas.md)
 - [Roteiro para rodar no UiPath](docs/roteiro-etapa-b.md)
 
 ## Decisões

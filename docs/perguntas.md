@@ -1,7 +1,4 @@
-# Oito perguntas prováveis
-
-Se perguntarem o que já rodou: **"os dois robôs rodaram de ponta a ponta no Robot e no Orchestrator, com 12 pedidos
-fictícios"**. Só diga que usou o Studio depois de abrir o projeto nele.
+# Perguntas sobre o projeto
 
 ## 1. O que o robô faz?
 
@@ -55,10 +52,6 @@ execução mostrou três defeitos que nada disso pegou: a mensagem de repetido v
 desligada e o texto lido na tela não era guardado. Corrigi os três e rodei de novo com a fila vazia: os 12 pedidos
 terminaram como esperado, o 1009 na segunda tentativa e o 1010 em falha depois de três.
 
----
+## E um valor como "1.234"?
 
-**Se perguntarem do código:** foi feito com ajuda de IA, e está escrito no README. Antes da entrevista, abra
-`RegraConferencia.cs`, `Process.xaml` e o mapa do processo, e explique cada parte em voz alta sem ler.
-
-**Se perguntarem do "1.234":** pode ser mil duzentos e trinta e quatro ou um vírgula vinte e três. O robô não adivinha
-com dinheiro: devolve para a pessoa.
+Pode ser mil duzentos e trinta e quatro ou um vírgula vinte e três. O robô não adivinha com dinheiro: devolve para a pessoa.

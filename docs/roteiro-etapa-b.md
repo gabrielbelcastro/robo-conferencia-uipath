@@ -22,8 +22,6 @@ O Orchestrator apaga os itens da fila depois de 30 dias. As capturas ficam em [e
 
 ## Falta: abrir no Studio
 
-É o passo que permite explicar o projeto com segurança.
-
 1. No **UiPath Studio**, abra `uipath/ReembolsoPerformer/project.json`.
 2. Abra `Framework/Process.xaml` e `Portal/ConsultarPortal.xaml` e siga o caminho de um pedido.
 3. Com o portal ligado, rode `Portal/ConsultarPortal.xaml` em **Debug File**, com `in_PortalUrl` = `http://localhost:8765` e
