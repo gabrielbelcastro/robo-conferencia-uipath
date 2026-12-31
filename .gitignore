@@ -1,0 +1,11 @@
+__pycache__/
+.pytest_cache/
+.venv/
+*.pyc
+# gerados pelo Studio e pela execução do robô
+.local/
+.tmh/
+uipath/*/Exceptions_Screenshots/*
+!uipath/*/Exceptions_Screenshots/placeholder.txt
+*.nupkg
+~$*.xlsx

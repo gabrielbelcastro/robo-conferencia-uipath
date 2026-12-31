@@ -1,0 +1,54 @@
+:root {
+  --papel: #ffffff;
+  --mesa: #e6ebe4;
+  --tinta: #1b2b26;
+  --tinta-leve: #4a5c55;
+  --risco: #b9c5bd;
+  --verde: #0f5b45;
+  --verde-escuro: #093f30;
+}
+* { box-sizing: border-box; margin: 0; }
+body {
+  min-height: 100vh;
+  background: var(--mesa);
+  color: var(--tinta);
+  font: 1.0625rem/1.5 Bahnschrift, "DIN Alternate", "Roboto Condensed", sans-serif;
+}
+header {
+  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .25rem 1.5rem;
+  padding: 1rem clamp(1rem, 5vw, 3.5rem);
+  background: var(--verde-escuro);
+  color: #fff;
+}
+h1 { font-size: 1.25rem; font-weight: 600; }
+h1 a { color: inherit; text-decoration: none; }
+h1 a:hover { text-decoration: underline; text-underline-offset: .25em; }
+header p { color: #cfe0d7; font-size: .9375rem; }
+main { max-width: 46rem; padding: clamp(1.5rem, 6vw, 3.5rem) clamp(1rem, 5vw, 3.5rem); }
+label { display: block; margin-bottom: .5rem; font-weight: 600; }
+form div { display: flex; flex-wrap: wrap; gap: .75rem; }
+input, button { min-height: 3rem; font: inherit; border-radius: 4px; }
+input {
+  flex: 1 1 14rem; min-width: 0; padding: 0 .875rem;
+  background: var(--papel); color: inherit; border: 1px solid #66786f;
+}
+input::placeholder { color: #5f7168; }
+button {
+  flex: 0 0 auto; padding: 0 1.375rem; cursor: pointer;
+  background: var(--verde); color: #fff; border: 1px solid var(--verde); font-weight: 600;
+}
+button:hover { background: var(--verde-escuro); }
+button:active { transform: translateY(1px); }
+:focus-visible { outline: 3px solid #c77700; outline-offset: 2px; }
+header :focus-visible { outline-color: #ffc861; }
+section { margin-top: 2.5rem; padding: 1.5rem clamp(1rem, 4vw, 2rem); background: var(--papel); border: 1px solid var(--risco); }
+section p { max-width: 60ch; color: var(--tinta-leve); }
+h2 { font-size: 1.5rem; line-height: 1.25; font-weight: 600; text-wrap: balance; overflow-wrap: anywhere; }
+h2 + p { margin-top: .5rem; }
+dl { margin-top: 1.25rem; }
+dl div {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1.5rem;
+  padding: .75rem 0; border-top: 1px solid var(--risco);
+}
+dt { color: var(--tinta-leve); }
+dd { font-weight: 600; font-variant-numeric: tabular-nums; }

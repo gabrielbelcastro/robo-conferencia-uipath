@@ -1,0 +1,72 @@
+{
+  "REE-1001": {
+    "matricula": "F-201",
+    "valor": "R$ 148,90",
+    "aprovacao": "Aprovado",
+    "quedas": 0,
+    "funcionario": "Lia Moura"
+  },
+  "REE-1002": {
+    "matricula": "F-202",
+    "valor": "R$ 1.280,00",
+    "aprovacao": "Aprovado",
+    "quedas": 0,
+    "funcionario": "Caio Prates"
+  },
+  "REE-1003": {
+    "matricula": "F-203",
+    "valor": "R$ 72,00",
+    "aprovacao": "Aprovado",
+    "quedas": 0,
+    "funcionario": "Nina Farias"
+  },
+  "REE-1004": {
+    "matricula": "F-204",
+    "valor": "R$ 315,41",
+    "aprovacao": "Aprovado",
+    "quedas": 0,
+    "funcionario": "Otto Reis"
+  },
+  "REE-1005": {
+    "matricula": "F-250",
+    "valor": "R$ 96,50",
+    "aprovacao": "Aprovado",
+    "quedas": 0,
+    "funcionario": "Ivo Salles"
+  },
+  "REE-1006": {
+    "matricula": "F-206",
+    "valor": "R$ 540,00",
+    "aprovacao": "Recusado",
+    "quedas": 0,
+    "funcionario": "Bia Torres"
+  },
+  "REE-1008": {
+    "matricula": "F-202",
+    "valor": "R$ 1.234,00",
+    "aprovacao": "Aprovado",
+    "quedas": 0,
+    "funcionario": "Caio Prates"
+  },
+  "REE-1009": {
+    "matricula": "F-203",
+    "valor": "R$ 210,00",
+    "aprovacao": "Aprovado",
+    "quedas": 1,
+    "funcionario": "Nina Farias"
+  },
+  "REE-1010": {
+    "matricula": "F-204",
+    "valor": "R$ 88,00",
+    "aprovacao": "Aprovado",
+    "quedas": 999,
+    "funcionario": "Otto Reis"
+  },
+  "REE-1012": {
+    "matricula": "F-206",
+    "valor": "R$ 133,70",
+    "aprovacao": "Aprovado",
+    "quedas": 0,
+    "funcionario": "Bia Torres"
+  }
+}
