@@ -145,7 +145,7 @@
                         <If Condition="[exception.Message.IndexOf(&quot;Error code: 1016&quot;, StringComparison.OrdinalIgnoreCase) &gt;= 0]" DisplayName="Se a fila recusou por referência repetida" sap2010:WorkflowViewState.IdRef="If_105">
                           <If.Then>
                             <Sequence DisplayName="Pedido repetido" sap2010:WorkflowViewState.IdRef="Sequence_107">
-                              <ui:LogMessage DisplayName="Avisar repetido" sap2010:WorkflowViewState.IdRef="LogMessage_101" Level="Warn" Message="[&quot;Pedido repetido, não enfileirado: &quot; + numero]" />
+                              <ui:LogMessage DisplayName="Avisar repetido" sap2010:WorkflowViewState.IdRef="LogMessage_101" Level="Warn" Message="[&quot;Pedido repetido, não enfileirado: &quot; + numero + &quot;, valor na planilha: &quot; + Convert.ToString(CurrentRow(&quot;Valor&quot;), System.Globalization.CultureInfo.InvariantCulture)]" />
                               <Assign DisplayName="Somar duplicados" sap2010:WorkflowViewState.IdRef="Assign_107">
                                 <Assign.To>
                                   <OutArgument x:TypeArguments="x:Int32">[duplicados]</OutArgument>

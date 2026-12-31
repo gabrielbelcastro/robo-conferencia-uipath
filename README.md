@@ -5,7 +5,8 @@ compara matrícula, valor e aprovação, e separa o que confere, o que está err
 
 Tudo é fictício: portal, nomes, matrículas e valores.
 
-> **Situação em 31/12/2026: metade rodou.** O Dispatcher rodou no UiPath Robot e pôs os 12 pedidos na fila do Orchestrator.
+> **Situação em 31/12/2026: metade rodou.** O Dispatcher rodou duas vezes no UiPath Robot. A primeira pôs os 12 pedidos
+> na fila do Orchestrator e parou no repetido; a segunda, corrigida, foi até o fim e reconheceu todos como repetidos.
 > O Performer, que consulta o portal, **ainda não foi testado no UiPath**. O que falta está no [roteiro](docs/roteiro-etapa-b.md).
 
 ## Desenho
@@ -26,9 +27,9 @@ flowchart LR
 
 | Decisão | Motivo |
 |---|---|
-| Dois robôs, com a fila no meio | a planilha entra uma vez só; se o Performer cair, o que falta continua na fila |
+| Dois robôs, com a fila no meio | a planilha entra uma vez só; se o Performer cair, o que não começou continua na fila |
 | Número do pedido como referência única da fila | a própria fila recusa o repetido |
-| Quem repete é a fila (2 vezes), não o REFramework (`MaxRetryNumber` = 0) | a tentativa fica registrada no Orchestrator, e outro robô poderia continuar |
+| Quem repete é a fila (2 vezes), não o REFramework (`MaxRetryNumber` = 0) | a tentativa fica registrada no Orchestrator |
 | Regra de conferência num arquivo C#, e não em blocos "If" | o mesmo arquivo que o robô chama é o que os testes compilam |
 | Erro de sistema quando a tela é de outro pedido ou ilegível | comparar com a tela anterior daria um resultado errado com cara de certo |
 | O nome do funcionário não vai para a fila | a conferência não usa; dado pessoal só vai aonde é preciso |
@@ -59,19 +60,27 @@ python -m pytest -q
 
 | Parte | Situação |
 |---|---|
-| Portal, gerador e regra de conferência | testados: cada linha da planilha termina no desfecho esperado |
+| Portal, gerador e regra de conferência | testados: cada linha da planilha termina no desfecho esperado, com a fila imitada em Python |
 | Portal no Chrome, em computador e celular | aberto e conferido na tela |
 | Projetos UiPath, fora do Studio | XML, argumentos entre os fluxos, chaves do `Config.xlsx`, campos da fila e expressões VB conferidos por teste |
 | Analisador e compilação do UiPath | os dois projetos sem erro; pacotes `.nupkg` gerados |
-| Dispatcher no Robot e no Orchestrator | rodou: [12 itens na fila](docs/evidencias/fila-apos-dispatcher.jpg), repetido e linha sem número só no log |
+| Dispatcher no Robot e no Orchestrator | rodou: [12 itens na fila](docs/evidencias/fila-apos-dispatcher.jpg); falta uma rodada da versão corrigida com a fila vazia |
 | Performer: seletores na tela, nova tentativa e resultado | **não testado** |
 
-Os sete alvos de tela em `Portal/ConsultarPortal.xaml` foram escritos à mão, pelo `id` de cada campo, e não capturados no Studio.
+Os alvos de tela em `Portal/ConsultarPortal.xaml` foram escritos à mão, e não capturados no Studio: seis pelo `id` do campo e a
+janela pelo título.
 
 A primeira execução do Dispatcher parou no pedido repetido: ele procurava "Duplicate Reference", e o UiPath em português
 responde "Referência Duplicada". Agora reconhece o código do erro, 1016, que não muda com o idioma.
 
 O preenchimento e o clique usam o modo Simulate, que não mexe no mouse nem no teclado.
+
+## Limites conhecidos
+
+- Se o Performer cair no meio de um pedido, esse item fica "In Progress" e só vira "Abandoned" cerca de um dia depois.
+- O resultado é gravado antes do status da fila. Se o Orchestrator falhar entre os dois, o pedido pode sair duas vezes no CSV.
+- O CSV fica na pasta do usuário. Com mais de um robô, ele precisaria ir para um lugar comum.
+- Erro de sistema aparece só na fila, e pedido repetido ou sem número, só no log do Dispatcher.
 
 ## Origem e licenças
 

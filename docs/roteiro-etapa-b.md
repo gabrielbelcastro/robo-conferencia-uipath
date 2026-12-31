@@ -7,7 +7,8 @@ O que falta para o robô rodar de verdade. O resultado sai em `RoboReembolso\res
 - Studio, Robot e Assistant Community 27.0 instalados só neste usuário.
 - Pasta `Reembolsos` e fila `ReembolsosParaConferir` criadas, com referência única e duas novas tentativas.
 - Alvos de tela preenchidos; os dois projetos analisados e compilados sem erro.
-- Robô conectado à conta, e Dispatcher executado: 12 itens na fila, o 1001 repetido e a linha sem número só no log.
+- Robô conectado à conta, e Dispatcher executado duas vezes: a primeira pôs os 12 itens e parou no 1001 repetido;
+  a segunda, corrigida, foi até o fim sem pôr nada, porque todos já estavam lá.
 
 ## Sua parte
 
@@ -29,7 +30,8 @@ O que falta para o robô rodar de verdade. O resultado sai em `RoboReembolso\res
 
 3. Guardar as capturas da fila e do Studio e trocar o aviso do README pelo que rodou.
 
-Para rodar de novo com a mesma planilha, apague os itens da fila antes: a referência única recusa os antigos.
+Para rodar de novo com a mesma planilha: fila vazia (a referência única recusa os antigos), portal reiniciado (a queda do
+1009 só acontece uma vez) e `resultado.csv` antigo guardado em outro nome.
 
 ## Refazer em outro computador
 

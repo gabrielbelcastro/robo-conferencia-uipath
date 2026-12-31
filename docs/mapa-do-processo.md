@@ -48,7 +48,7 @@ flowchart TD
         H -- Não --> S[Erro de sistema]
         S --> T{Já tentou 3 vezes?}
         T -- Não --> Q
-        T -- Sim --> X[Falha na fila<br/>com a captura da tela]
+        T -- Sim --> X[Falha na fila<br/>com o caminho da captura]
         H -- Sim --> I{Matrícula, valor<br/>e aprovação conferem?}
         I -- Não --> N
         I -- Sim --> OK[Conferido]
@@ -61,7 +61,8 @@ flowchart TD
     X --> V([Suporte verifica o portal])
 ```
 
-O analista deixa de conferir tudo e passa a decidir só o que não bateu. O robô não aprova nem paga.
+O analista deixa de conferir tudo e passa a decidir só o que não bateu. As divergências ficam no `resultado.csv`; repetido e
+linha sem número, por enquanto, só no log do Dispatcher. O robô não aprova nem paga.
 
 ## Exceções
 

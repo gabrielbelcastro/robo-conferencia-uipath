@@ -11,8 +11,9 @@ sobre o que não bateu continua com a pessoa.
 
 ## 2. Por que dois robôs, e não um só?
 
-O Dispatcher só alimenta a fila e o Performer só processa. Se o Performer cair no pedido 8, os outros continuam na fila e
-ele recomeça dali, sem reler a planilha. Também dá para pôr mais robôs no Performer sem mexer no Dispatcher.
+O Dispatcher só alimenta a fila e o Performer só processa. Se o Performer cair no pedido 8, os que não começaram
+continuam na fila, sem reler a planilha. O 8 fica preso como "In Progress" até o Orchestrator marcar "Abandoned". Também dá para
+pôr mais robôs no Performer sem mexer no Dispatcher, desde que o CSV saia da pasta do usuário para um lugar comum.
 
 ## 3. O que é o REFramework e o que você mudou nele?
 
@@ -30,6 +31,7 @@ No projeto, o REE-1004 é o primeiro caso e o REE-1009 é o segundo.
 
 Fica na fila, com o Auto Retry. O REFramework também sabe repetir, mas com fila ele deixa isso para o Orchestrator, e o
 `MaxRetryNumber` fica em 0. Assim cada tentativa aparece no histórico da fila. São duas novas tentativas depois da primeira.
+Com cinco erros de sistema seguidos, o robô para e o job termina com falha, em vez de insistir com o portal fora do ar.
 
 ## 6. E se a planilha tiver o mesmo pedido duas vezes?
 
@@ -42,12 +44,12 @@ Consequência: a mesma planilha não roda duas vezes na mesma fila sem apagar os
 
 Pelo seletor, que descreve o elemento da tela. Usei os `id` do portal, que não mudam, e escrevi os seletores à mão em
 vez de capturar com **Indicate**. O título da aba muda a cada pedido, então ali o seletor precisa de curinga: `*Portal de Despesas`. O perigo maior é ler a tela do pedido anterior:
-por isso o robô confere se a tela traz o número que ele pesquisou. Se não trouxer, é erro de sistema, nunca "conferido".
+por isso o robô abre uma janela nova a cada pedido, fecha no fim e confere se a tela traz o número que ele pesquisou. Se não trouxer, é erro de sistema, nunca "conferido".
 
 ## 8. Como você testou?
 
 A regra fica num arquivo C# que o robô chama. Os testes compilam esse mesmo arquivo e passam a planilha inteira contra o
-portal ligado, inclusive com ele caindo. Cinco erros foram plantados de propósito, e os testes acusaram os cinco.
+portal ligado, inclusive com ele caindo. Nesses testes a fila é imitada em Python. Cinco erros foram plantados de propósito, e os testes acusaram os cinco.
 O analisador e o compilador do UiPath também passam nos dois projetos. O Dispatcher rodou de verdade, e a execução
 mostrou um defeito que os testes não pegaram: a mensagem de repetido vem no idioma do Windows. Falta provar os seletores
 na tela e a nova tentativa, que dependem do Performer rodar.

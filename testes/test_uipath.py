@@ -68,6 +68,9 @@ def test_chaves_do_config_existem():
               for c in re.findall(r'[Cc]onfig\((?:&quot;|")(\w+)(?:&quot;|")\)', x.read_text(encoding="utf-8"))}
     assert {"PortalUrl", "ArquivoResultado", "OrchestratorQueueName"} <= usadas <= set(config)
     assert str(config["MaxRetryNumber"]) == "0", "com fila, quem repete é o Orchestrator"
+    assert config["ShouldMarkJobAsFaulted"] is True, "fila errada não pode terminar como sucesso"
+    # 1009 cai uma vez e 1010 três: quatro erros seguidos são esperados, cinco é portal fora do ar
+    assert config["MaxConsecutiveSystemExceptions"] == 5
 
 
 def test_dispatcher_grava_os_campos_que_o_performer_le():

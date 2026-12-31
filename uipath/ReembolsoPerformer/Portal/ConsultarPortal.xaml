@@ -89,7 +89,7 @@
     </scg:List>
   </TextExpression.ReferencesForImplementation>
   <Sequence sap2010:Annotation.AnnotationText='Só mexe na tela: digita, clica e lê. Quem julga é a RegraConferencia.&#10;Portal fora do ar não tem o elemento "situacao", então a leitura falha e vira exceção de sistema.' DisplayName="Consultar Portal" sap2010:WorkflowViewState.IdRef="Sequence_105">
-    <uix:NApplicationCard AttachMode="ByInstance" DisplayName="Portal de Despesas no Chrome" ScopeGuid="d6937985-9774-5826-96cc-97a83a9f9057" Version="V2" sap2010:WorkflowViewState.IdRef="NApplicationCard_101">
+    <uix:NApplicationCard AttachMode="ByInstance" CloseMode="Always" OpenMode="Always" DisplayName="Portal de Despesas no Chrome" ScopeGuid="d6937985-9774-5826-96cc-97a83a9f9057" Version="V2" sap2010:WorkflowViewState.IdRef="NApplicationCard_101">
       <uix:NApplicationCard.Body>
         <ActivityAction x:TypeArguments="x:Object">
           <ActivityAction.Argument>
