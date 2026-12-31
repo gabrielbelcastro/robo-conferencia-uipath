@@ -1,0 +1,175 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="Main" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property sap2010:Annotation.AnnotationText="Caminho completo do pedidos.xlsx." Name="in_CaminhoPlanilha" Type="InArgument(x:String)" />
+    <x:Property sap2010:Annotation.AnnotationText="Nome da fila no Orchestrator." Name="in_NomeFila" Type="InArgument(x:String)" />
+    <x:Property sap2010:Annotation.AnnotationText="Pasta do Orchestrator onde a fila está." Name="in_PastaFila" Type="InArgument(x:String)" />
+  </x:Members>
+  <VisualBasic.Settings>
+    <x:Null />
+  </VisualBasic.Settings>
+  <sap:VirtualizedContainerService.HintSize>818.4,454.4</sap:VirtualizedContainerService.HintSize>
+  <sap2010:WorkflowViewState.IdRef>DispatcherMain_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <scg:List x:TypeArguments="x:String" Capacity="50">
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Activities.Validation</x:String>
+      <x:String>System.Activities.XamlIntegration</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Diagnostics</x:String>
+      <x:String>System.Drawing</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Net.Mail</x:String>
+      <x:String>System.Runtime.InteropServices</x:String>
+      <x:String>System.Runtime.Serialization</x:String>
+      <x:String>System.Windows.Forms</x:String>
+      <x:String>System.Windows.Markup</x:String>
+      <x:String>System.Xml</x:String>
+      <x:String>System.Xml.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+    </scg:List>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <scg:List x:TypeArguments="AssemblyReference" Capacity="40">
+      <AssemblyReference>Microsoft.Bcl.AsyncInterfaces</AssemblyReference>
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>mscorlib</AssemblyReference>
+      <AssemblyReference>PresentationCore</AssemblyReference>
+      <AssemblyReference>PresentationFramework</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>System.ComponentModel</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Composition</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>System.Configuration.ConfigurationManager</AssemblyReference>
+      <AssemblyReference>System.Console</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+      <AssemblyReference>System.Drawing</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Memory</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>System.Private.Uri</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization</AssemblyReference>
+      <AssemblyReference>System.Security.Permissions</AssemblyReference>
+      <AssemblyReference>System.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.ValueTuple</AssemblyReference>
+      <AssemblyReference>System.Windows.Forms</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>System.Xml</AssemblyReference>
+      <AssemblyReference>System.Xml.Linq</AssemblyReference>
+      <AssemblyReference>UiPath.Excel</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities.Design</AssemblyReference>
+      <AssemblyReference>UiPath.Workflow</AssemblyReference>
+      <AssemblyReference>WindowsBase</AssemblyReference>
+    </scg:List>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence sap2010:Annotation.AnnotationText="Dispatcher: lê a planilha e põe um item por pedido na fila. O nome do funcionário fica fora da fila porque a conferência não precisa dele." DisplayName="Enfileirar pedidos de reembolso" sap2010:WorkflowViewState.IdRef="Sequence_110">
+    <Sequence.Variables>
+      <Variable x:TypeArguments="sd:DataTable" Name="pedidos" />
+      <Variable x:TypeArguments="x:String" Name="numero" />
+      <Variable x:TypeArguments="x:Int32" Name="novos" />
+      <Variable x:TypeArguments="x:Int32" Name="duplicados" />
+      <Variable x:TypeArguments="x:Int32" Name="semNumero" />
+    </Sequence.Variables>
+    <ui:ReadRange Range="{x:Null}" AddHeaders="True" DataTable="[pedidos]" DisplayName="Ler a aba Pedidos" sap2010:WorkflowViewState.IdRef="ReadRange_101" SheetName="Pedidos" WorkbookPath="[in_CaminhoPlanilha]" />
+    <ui:ForEachRow DataTable="[pedidos]" DisplayName="Para cada linha da planilha" sap2010:WorkflowViewState.IdRef="ForEachRow_101">
+      <ui:ForEachRow.Body>
+        <ActivityAction x:TypeArguments="sd:DataRow">
+          <ActivityAction.Argument>
+            <DelegateInArgument x:TypeArguments="sd:DataRow" Name="CurrentRow" />
+          </ActivityAction.Argument>
+          <Sequence DisplayName="Tratar a linha" sap2010:WorkflowViewState.IdRef="Sequence_109">
+            <Assign DisplayName="Ler o número" sap2010:WorkflowViewState.IdRef="Assign_108">
+              <Assign.To>
+                <OutArgument x:TypeArguments="x:String">[numero]</OutArgument>
+              </Assign.To>
+              <Assign.Value>
+                <InArgument x:TypeArguments="x:String">[Convert.ToString(CurrentRow("Numero"), System.Globalization.CultureInfo.InvariantCulture).Trim()]</InArgument>
+              </Assign.Value>
+            </Assign>
+            <If Condition="[numero = &quot;&quot;]" DisplayName="Se a linha não tem número" sap2010:WorkflowViewState.IdRef="If_106">
+              <If.Then>
+                <Sequence DisplayName="Linha sem número" sap2010:WorkflowViewState.IdRef="Sequence_108">
+                  <ui:LogMessage DisplayName="Avisar linha sem número" sap2010:WorkflowViewState.IdRef="LogMessage_102" Level="Warn" Message="[&quot;Linha &quot; + (pedidos.Rows.IndexOf(CurrentRow) + 2).ToString + &quot; da planilha sem número de pedido&quot;]" />
+                  <Assign DisplayName="Somar semNumero" sap2010:WorkflowViewState.IdRef="Assign_109">
+                    <Assign.To>
+                      <OutArgument x:TypeArguments="x:Int32">[semNumero]</OutArgument>
+                    </Assign.To>
+                    <Assign.Value>
+                      <InArgument x:TypeArguments="x:Int32">[semNumero + 1]</InArgument>
+                    </Assign.Value>
+                  </Assign>
+                </Sequence>
+              </If.Then>
+              <If.Else>
+                <TryCatch DisplayName="Só o pedido repetido é tolerado" sap2010:WorkflowViewState.IdRef="TryCatch_101">
+                  <TryCatch.Try>
+                    <Sequence DisplayName="Enfileirar" sap2010:WorkflowViewState.IdRef="Sequence_106">
+                      <ui:AddQueueItem DisplayName="Pôr o pedido na fila" FolderPath="[in_PastaFila]" sap2010:WorkflowViewState.IdRef="AddQueueItem_101" Priority="Normal" QueueType="[in_NomeFila]" Reference="[numero]">
+                        <ui:AddQueueItem.ItemInformation>
+                          <InArgument x:TypeArguments="x:String" x:Key="Numero">[numero]</InArgument>
+                          <InArgument x:TypeArguments="x:String" x:Key="Matricula">[Convert.ToString(CurrentRow("Matricula"), System.Globalization.CultureInfo.InvariantCulture)]</InArgument>
+                          <InArgument x:TypeArguments="x:String" x:Key="Valor">[Convert.ToString(CurrentRow("Valor"), System.Globalization.CultureInfo.InvariantCulture)]</InArgument>
+                        </ui:AddQueueItem.ItemInformation>
+                      </ui:AddQueueItem>
+                      <Assign DisplayName="Somar novos" sap2010:WorkflowViewState.IdRef="Assign_106">
+                        <Assign.To>
+                          <OutArgument x:TypeArguments="x:Int32">[novos]</OutArgument>
+                        </Assign.To>
+                        <Assign.Value>
+                          <InArgument x:TypeArguments="x:Int32">[novos + 1]</InArgument>
+                        </Assign.Value>
+                      </Assign>
+                    </Sequence>
+                  </TryCatch.Try>
+                  <TryCatch.Catches>
+                    <Catch x:TypeArguments="s:Exception" sap2010:WorkflowViewState.IdRef="Catch`1_101">
+                      <ActivityAction x:TypeArguments="s:Exception">
+                        <ActivityAction.Argument>
+                          <DelegateInArgument x:TypeArguments="s:Exception" Name="exception" />
+                        </ActivityAction.Argument>
+                        <If Condition="[exception.Message.IndexOf(&quot;Duplicate Reference&quot;, StringComparison.OrdinalIgnoreCase) &gt;= 0]" DisplayName="Se a fila recusou por referência repetida" sap2010:WorkflowViewState.IdRef="If_105">
+                          <If.Then>
+                            <Sequence DisplayName="Pedido repetido" sap2010:WorkflowViewState.IdRef="Sequence_107">
+                              <ui:LogMessage DisplayName="Avisar repetido" sap2010:WorkflowViewState.IdRef="LogMessage_101" Level="Warn" Message="[&quot;Pedido repetido, não enfileirado: &quot; + numero]" />
+                              <Assign DisplayName="Somar duplicados" sap2010:WorkflowViewState.IdRef="Assign_107">
+                                <Assign.To>
+                                  <OutArgument x:TypeArguments="x:Int32">[duplicados]</OutArgument>
+                                </Assign.To>
+                                <Assign.Value>
+                                  <InArgument x:TypeArguments="x:Int32">[duplicados + 1]</InArgument>
+                                </Assign.Value>
+                              </Assign>
+                            </Sequence>
+                          </If.Then>
+                          <If.Else>
+                            <Rethrow DisplayName="Qualquer outro erro para o robô" sap2010:WorkflowViewState.IdRef="Rethrow_101" />
+                          </If.Else>
+                        </If>
+                      </ActivityAction>
+                    </Catch>
+                  </TryCatch.Catches>
+                </TryCatch>
+              </If.Else>
+            </If>
+          </Sequence>
+        </ActivityAction>
+      </ui:ForEachRow.Body>
+    </ui:ForEachRow>
+    <ui:LogMessage DisplayName="Resumo" sap2010:WorkflowViewState.IdRef="LogMessage_103" Level="Info" Message="[String.Format(&quot;Enfileirados: {0}. Repetidos: {1}. Sem número: {2}.&quot;, novos, duplicados, semNumero)]" />
+  </Sequence>
+</Activity>
