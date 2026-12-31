@@ -39,16 +39,16 @@ Consequência: a mesma planilha não roda duas vezes na mesma fila sem apagar os
 
 ## 7. Como o robô encontra os campos, e o que pode quebrar?
 
-Pelo seletor, que descreve o elemento da tela. O plano é usar os `id` do portal, que não mudam; a captura
-é feita no Studio. O título da aba muda a cada
-pedido, então ali o seletor precisa de curinga: `*Portal de Despesas`. O perigo maior é ler a tela do pedido anterior:
+Pelo seletor, que descreve o elemento da tela. Usei os `id` do portal, que não mudam, e escrevi os seletores à mão em
+vez de capturar com **Indicate**. O título da aba muda a cada pedido, então ali o seletor precisa de curinga: `*Portal de Despesas`. O perigo maior é ler a tela do pedido anterior:
 por isso o robô confere se a tela traz o número que ele pesquisou. Se não trouxer, é erro de sistema, nunca "conferido".
 
 ## 8. Como você testou?
 
 A regra fica num arquivo C# que o robô chama. Os testes compilam esse mesmo arquivo e passam a planilha inteira contra o
 portal ligado, inclusive com ele caindo. Cinco erros foram plantados de propósito, e os testes acusaram os cinco.
-O que esses testes não provam: seletor, fila de verdade e execução. Isso só o Studio e o Orchestrator mostram.
+O analisador e o compilador do UiPath também passam nos dois projetos. O que nada disso prova: seletor na tela, fila de
+verdade e execução. Isso só o robô rodando mostra.
 
 ---
 

@@ -89,22 +89,46 @@
     </scg:List>
   </TextExpression.ReferencesForImplementation>
   <Sequence sap2010:Annotation.AnnotationText='Só mexe na tela: digita, clica e lê. Quem julga é a RegraConferencia.&#10;Portal fora do ar não tem o elemento "situacao", então a leitura falha e vira exceção de sistema.' DisplayName="Consultar Portal" sap2010:WorkflowViewState.IdRef="Sequence_105">
-    <uix:NApplicationCard DisplayName="TODO Indicate - Portal de Despesas no Chrome" sap2010:WorkflowViewState.IdRef="NApplicationCard_101">
+    <uix:NApplicationCard AttachMode="ByInstance" DisplayName="Portal de Despesas no Chrome" ScopeGuid="d6937985-9774-5826-96cc-97a83a9f9057" Version="V2" sap2010:WorkflowViewState.IdRef="NApplicationCard_101">
       <uix:NApplicationCard.Body>
         <ActivityAction x:TypeArguments="x:Object">
           <ActivityAction.Argument>
             <DelegateInArgument x:TypeArguments="x:Object" Name="WSSessionData" />
           </ActivityAction.Argument>
           <Sequence DisplayName="Pesquisar e ler" sap2010:WorkflowViewState.IdRef="Sequence_104">
-            <uix:NTypeInto DisplayName="TODO Indicate - Digitar o número (id numero)" sap2010:WorkflowViewState.IdRef="NTypeInto_101" Text="[in_Numero]" />
-            <uix:NClick DisplayName="TODO Indicate - Clicar em Pesquisar pedido (id pesquisar)" sap2010:WorkflowViewState.IdRef="NClick_101" />
-            <uix:NGetText DisplayName="TODO Indicate - Ler a situação (id situacao)" sap2010:WorkflowViewState.IdRef="NGetText_101" TextString="[out_Situacao]" />
+            <uix:NTypeInto ActivateBefore="False" ClickBeforeMode="None" EmptyFieldMode="SingleLine" InteractionMode="Simulate" ScopeIdentifier="d6937985-9774-5826-96cc-97a83a9f9057" DisplayName="Digitar o número do pedido" sap2010:WorkflowViewState.IdRef="NTypeInto_101" Text="[in_Numero]">
+              <uix:NTypeInto.Target>
+                <uix:TargetAnchorable ElementType="InputBox" FriendlyName="Campo Número do pedido" FullSelectorArgument="&lt;webctrl id='numero' tag='INPUT' /&gt;" Guid="9d334b9c-9691-5495-aac5-7db36b88a614" ScopeSelectorArgument="&lt;html app='chrome.exe' title='*Portal de Despesas' /&gt;" SearchSteps="Selector" Version="V2" Visibility="Interactive" />
+              </uix:NTypeInto.Target>
+            </uix:NTypeInto>
+            <uix:NClick ActivateBefore="False" ClickType="Single" InteractionMode="Simulate" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="d6937985-9774-5826-96cc-97a83a9f9057" DisplayName="Clicar em Pesquisar pedido" sap2010:WorkflowViewState.IdRef="NClick_101">
+              <uix:NClick.Target>
+                <uix:TargetAnchorable ElementType="Button" FriendlyName="Botão Pesquisar pedido" FullSelectorArgument="&lt;webctrl id='pesquisar' tag='BUTTON' /&gt;" Guid="8d5efb9c-661f-5f22-965e-60f2faf8f021" ScopeSelectorArgument="&lt;html app='chrome.exe' title='*Portal de Despesas' /&gt;" SearchSteps="Selector" Version="V2" Visibility="Interactive" />
+              </uix:NClick.Target>
+            </uix:NClick>
+            <uix:NGetText ScopeIdentifier="d6937985-9774-5826-96cc-97a83a9f9057" DisplayName="Ler a situação do pedido" sap2010:WorkflowViewState.IdRef="NGetText_101" TextString="[out_Situacao]">
+              <uix:NGetText.Target>
+                <uix:TargetAnchorable ElementType="Text" FriendlyName="Situação do pedido" FullSelectorArgument="&lt;webctrl id='situacao' tag='H2' /&gt;" Guid="78024a2c-523e-5816-936c-4092483246e9" ScopeSelectorArgument="&lt;html app='chrome.exe' title='*Portal de Despesas' /&gt;" SearchSteps="Selector" Version="V2" Visibility="Interactive" />
+              </uix:NGetText.Target>
+            </uix:NGetText>
             <If Condition="[RegraConferencia.FoiEncontrado(out_Situacao, in_Numero)]" DisplayName="Se o pedido existe no portal" sap2010:WorkflowViewState.IdRef="If_104">
               <If.Then>
                 <Sequence DisplayName="Ler os dados do pedido" sap2010:WorkflowViewState.IdRef="Sequence_103">
-                  <uix:NGetText DisplayName="TODO Indicate - Ler a matrícula (id matricula)" sap2010:WorkflowViewState.IdRef="NGetText_102" TextString="[out_Matricula]" />
-                  <uix:NGetText DisplayName="TODO Indicate - Ler o valor (id valor)" sap2010:WorkflowViewState.IdRef="NGetText_103" TextString="[out_Valor]" />
-                  <uix:NGetText DisplayName="TODO Indicate - Ler a aprovação (id aprovacao)" sap2010:WorkflowViewState.IdRef="NGetText_104" TextString="[out_Aprovacao]" />
+                  <uix:NGetText ScopeIdentifier="d6937985-9774-5826-96cc-97a83a9f9057" DisplayName="Ler a matrícula" sap2010:WorkflowViewState.IdRef="NGetText_102" TextString="[out_Matricula]">
+                    <uix:NGetText.Target>
+                      <uix:TargetAnchorable ElementType="Text" FriendlyName="Matrícula" FullSelectorArgument="&lt;webctrl id='matricula' tag='DD' /&gt;" Guid="5e2e5013-bbed-532f-a75e-0c69930acb34" ScopeSelectorArgument="&lt;html app='chrome.exe' title='*Portal de Despesas' /&gt;" SearchSteps="Selector" Version="V2" Visibility="Interactive" />
+                    </uix:NGetText.Target>
+                  </uix:NGetText>
+                  <uix:NGetText ScopeIdentifier="d6937985-9774-5826-96cc-97a83a9f9057" DisplayName="Ler o valor" sap2010:WorkflowViewState.IdRef="NGetText_103" TextString="[out_Valor]">
+                    <uix:NGetText.Target>
+                      <uix:TargetAnchorable ElementType="Text" FriendlyName="Valor" FullSelectorArgument="&lt;webctrl id='valor' tag='DD' /&gt;" Guid="65e803e6-8e22-524e-91f2-956eebf13729" ScopeSelectorArgument="&lt;html app='chrome.exe' title='*Portal de Despesas' /&gt;" SearchSteps="Selector" Version="V2" Visibility="Interactive" />
+                    </uix:NGetText.Target>
+                  </uix:NGetText>
+                  <uix:NGetText ScopeIdentifier="d6937985-9774-5826-96cc-97a83a9f9057" DisplayName="Ler a aprovação do gestor" sap2010:WorkflowViewState.IdRef="NGetText_104" TextString="[out_Aprovacao]">
+                    <uix:NGetText.Target>
+                      <uix:TargetAnchorable ElementType="Text" FriendlyName="Aprovação do gestor" FullSelectorArgument="&lt;webctrl id='aprovacao' tag='DD' /&gt;" Guid="7b5a60a8-527b-56ad-ac48-72871ec31327" ScopeSelectorArgument="&lt;html app='chrome.exe' title='*Portal de Despesas' /&gt;" SearchSteps="Selector" Version="V2" Visibility="Interactive" />
+                    </uix:NGetText.Target>
+                  </uix:NGetText>
                 </Sequence>
               </If.Then>
             </If>
@@ -112,7 +136,7 @@
         </ActivityAction>
       </uix:NApplicationCard.Body>
       <uix:NApplicationCard.TargetApp>
-        <uix:TargetApp BrowserType="Chrome" Url="[in_PortalUrl]" />
+        <uix:TargetApp BrowserType="Chrome" Selector="&lt;html app='chrome.exe' title='*Portal de Despesas' /&gt;" Url="[in_PortalUrl]" />
       </uix:NApplicationCard.TargetApp>
     </uix:NApplicationCard>
   </Sequence>

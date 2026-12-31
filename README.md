@@ -5,8 +5,8 @@ compara matrícula, valor e aprovação, e separa o que confere, o que está err
 
 Tudo é fictício: portal, nomes, matrículas e valores.
 
-> **Situação: robô não testado no UiPath.** Os projetos foram montados fora do Studio e nunca abriram nele.
-> O que rodou de verdade está em [O que foi testado](#o-que-foi-testado). O que falta está no [roteiro](docs/roteiro-etapa-b.md).
+> **Situação: robô não testado no UiPath.** Os dois projetos passam no analisador e compilam nas ferramentas oficiais
+> (Studio Community 27.0), mas nenhum foi executado ainda. O que falta está no [roteiro](docs/roteiro-etapa-b.md).
 
 ## Desenho
 
@@ -62,9 +62,11 @@ python -m pytest -q
 | Portal, gerador e regra de conferência | testados: cada linha da planilha termina no desfecho esperado |
 | Portal no Chrome, em computador e celular | aberto e conferido na tela |
 | Projetos UiPath, fora do Studio | XML, argumentos entre os fluxos, chaves do `Config.xlsx`, campos da fila e expressões VB conferidos por teste |
-| Compilação pelo UiPath, seletores, fila e execução | **não testado** |
+| Analisador e compilação do UiPath | os dois projetos sem erro; pacotes `.nupkg` gerados |
+| Seletores na tela, itens na fila e execução | **não testado** |
 
-Os sete alvos de tela em `Portal/ConsultarPortal.xaml` estão marcados com `TODO Indicate`: só dá para capturá-los no Studio.
+Os sete alvos de tela em `Portal/ConsultarPortal.xaml` foram escritos à mão, pelo `id` de cada campo, e não capturados no Studio.
+O preenchimento e o clique usam o modo Simulate, que não mexe no mouse nem no teclado.
 
 ## Origem e licenças
 

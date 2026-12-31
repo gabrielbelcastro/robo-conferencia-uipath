@@ -4,6 +4,7 @@ Isto prova o contrato entre as peças. Não prova o robô: ele só é provado ro
 """
 import re
 from html import unescape
+from pathlib import Path
 from threading import Thread
 from urllib.error import HTTPError, URLError
 from urllib.parse import quote
@@ -109,6 +110,17 @@ def test_portal_responde_o_que_a_tela_promete(portal):
     assert "Digite o número" in abrir(portal + "/consulta?numero=")[1]
     status, corpo = abrir(portal + "/consulta?numero=REE-1010")
     assert status == 503 and 'id="situacao"' not in corpo
+
+
+def test_seletores_do_robo_existem_no_portal(portal):
+    fluxo = Path(__file__).parent.parent / "uipath/ReembolsoPerformer/Portal/ConsultarPortal.xaml"
+    xaml = fluxo.read_text(encoding="utf-8-sig")
+    alvos = set(re.findall(r"webctrl id='(\w+)' tag='(\w+)'", xaml))
+    corpo = abrir(portal + "/consulta?numero=REE-1001")[1]
+    assert len(alvos) == 6 and "TODO" not in xaml
+    for id_, tag in alvos:
+        assert re.search(rf'<{tag}\b[^>]*\bid="{id_}"', corpo, re.I), (id_, tag)
+    assert re.search(r"<title>[^<]*Portal de Despesas</title>", corpo)
 
 
 def test_numero_digitado_nao_vira_html(portal):
