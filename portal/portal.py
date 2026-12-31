@@ -5,6 +5,7 @@ Só biblioteca padrão. Algumas consultas "caem" (503) de propósito: ver "queda
 """
 import argparse
 import json
+import re
 from collections import Counter
 from html import escape
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -18,7 +19,10 @@ PAGINA = (RAIZ / "pagina.html").read_text(encoding="utf-8")
 
 
 def pagina(numero="", conteudo=""):
-    return PAGINA.replace("{{numero}}", escape(numero, quote=True)).replace("{{conteudo}}", conteudo)
+    # O resultado chega em página nova: é o título da aba que avisa o leitor de tela.
+    titulo = re.search(r"<h2[^>]*>(.*?)</h2>", conteudo)
+    trocas = {"titulo": f"{titulo[1]} · " if titulo else "", "numero": escape(numero, quote=True), "conteudo": conteudo}
+    return re.sub(r"\{\{(\w+)\}\}", lambda m: trocas[m[1]], PAGINA)
 
 
 def ficha(numero, pedido):
@@ -53,7 +57,8 @@ def criar_servidor(base, porta=8765):
             if url.path == "/":
                 return self.responder(200, pagina(conteudo=INICIO))
             if url.path != "/consulta":
-                return self.responder(404, pagina(conteudo="<h2>Página não encontrada</h2>"))
+                return self.responder(404, pagina(conteudo="<h2>Página não encontrada</h2>"
+                                                           "<p>Pesquise um pedido no campo acima.</p>"))
 
             numero = parse_qs(url.query).get("numero", [""])[0].strip().upper()
             if not numero:
