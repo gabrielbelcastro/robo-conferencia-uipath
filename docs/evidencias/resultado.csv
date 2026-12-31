@@ -1,0 +1,12 @@
+﻿conferido_em;pedido;codigo;motivo
+2026-12-31 14:17:24;REE-1001;CONFERIDO;Planilha e portal batem
+2026-12-31 14:17:30;REE-1002;CONFERIDO;Planilha e portal batem
+2026-12-31 14:17:36;REE-1003;CONFERIDO;Planilha e portal batem
+2026-12-31 14:17:42;REE-1004;VALOR_DIVERGENTE;Valor da planilha difere do valor do portal
+2026-12-31 14:17:49;REE-1005;MATRICULA_DIVERGENTE;Matrícula da planilha difere da do portal
+2026-12-31 14:17:55;REE-1006;NAO_APROVADO;Gestor ainda não aprovou ou recusou o pedido
+2026-12-31 14:18:00;REE-1007;NAO_ENCONTRADO;Pedido não existe no portal
+2026-12-31 14:18:00;REE-1008;VALOR_INVALIDO;Valor da planilha ausente, ambíguo ou não positivo
+2026-12-31 14:19:10;REE-10X1;NUMERO_INVALIDO;Número do pedido fora do formato REE-0000
+2026-12-31 14:19:10;REE-1012;MATRICULA_VAZIA;Pedido sem matrícula
+2026-12-31 14:19:17;REE-1009;CONFERIDO;Planilha e portal batem

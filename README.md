@@ -5,9 +5,9 @@ compara matrícula, valor e aprovação, e separa o que confere, o que está err
 
 Tudo é fictício: portal, nomes, matrículas e valores.
 
-> **Situação em 31/12/2026: metade rodou.** O Dispatcher rodou duas vezes no UiPath Robot. A primeira pôs os 12 pedidos
-> na fila do Orchestrator e parou no repetido; a segunda, corrigida, foi até o fim e reconheceu todos como repetidos.
-> O Performer, que consulta o portal, **ainda não foi testado no UiPath**. O que falta está no [roteiro](docs/roteiro-etapa-b.md).
+> **Situação em 31/12/2026: rodou de ponta a ponta** no UiPath Robot e no Orchestrator. O Dispatcher pôs 12 pedidos na
+> fila e recusou o repetido; o Performer consultou o portal e deu a cada um o desfecho esperado. Rodou pela linha de
+> comando do Robot: os projetos foram analisados e compilados, mas ainda não foram abertos na tela do Studio.
 
 ## Desenho
 
@@ -21,7 +21,7 @@ flowchart LR
 
 - [Mapa do processo](docs/mapa-do-processo.md): As-Is, To-Be e tabela de exceções
 - [Perguntas de entrevista](docs/entrevista.md)
-- [Roteiro para rodar no Studio](docs/roteiro-etapa-b.md)
+- [Roteiro para rodar no UiPath](docs/roteiro-etapa-b.md)
 
 ## Decisões
 
@@ -64,14 +64,24 @@ python -m pytest -q
 | Portal no Chrome, em computador e celular | aberto e conferido na tela |
 | Projetos UiPath, fora do Studio | XML, argumentos entre os fluxos, chaves do `Config.xlsx`, campos da fila e expressões VB conferidos por teste |
 | Analisador e compilação do UiPath | os dois projetos sem erro; pacotes `.nupkg` gerados |
-| Dispatcher no Robot e no Orchestrator | rodou: [12 itens na fila](docs/evidencias/fila-apos-dispatcher.jpg); falta uma rodada da versão corrigida com a fila vazia |
-| Performer: seletores na tela, nova tentativa e resultado | **não testado** |
+| Dispatcher no Robot e no Orchestrator | rodou com a fila vazia: 12 enfileirados, 1 repetido, 1 sem número |
+| Performer no Robot e no Orchestrator | rodou duas vezes, uma em cada fila: [15 transações](docs/evidencias/fila-apos-performer.jpg) e o mesmo [resultado.csv](docs/evidencias/resultado.csv) |
+| Abrir, depurar e capturar tela no Studio | **não feito** |
+
+Nas duas rodadas do Performer: 4 pedidos conferidos, 7 erros de negócio e 1 erro de sistema. O `REE-1009` caiu na primeira
+tentativa e passou na segunda; o `REE-1010` falhou nas três.
 
 Os alvos de tela em `Portal/ConsultarPortal.xaml` foram escritos à mão, e não capturados no Studio: seis pelo `id` do campo e a
 janela pelo título.
 
-A primeira execução do Dispatcher parou no pedido repetido: ele procurava "Duplicate Reference", e o UiPath em português
-responde "Referência Duplicada". Agora reconhece o código do erro, 1016, que não muda com o idioma.
+### O que só apareceu rodando
+
+- **Repetido em português.** O Dispatcher procurava "Duplicate Reference", e o UiPath respondeu "Referência Duplicada".
+  Agora reconhece o código do erro, 1016, que não muda com o idioma.
+- **Extensão do Chrome desligada.** O navegador a instala desligada até alguém aceitar as permissões. O Performer passou a usar
+  o modo DevTools do pacote UIAutomation 26.10, que abre um Chrome próprio, sem janela e sem extensão.
+- **Texto lido e não guardado.** O robô achava o campo e falhava ao guardar o valor: faltava `Version="V5"` na atividade
+  Get Text. O compilador não acusou.
 
 O preenchimento e o clique usam o modo Simulate, que não mexe no mouse nem no teclado.
 
@@ -79,6 +89,7 @@ O preenchimento e o clique usam o modo Simulate, que não mexe no mouse nem no t
 
 - Se o Performer cair no meio de um pedido, esse item fica "In Progress" e só vira "Abandoned" cerca de um dia depois.
 - O resultado é gravado antes do status da fila. Se o Orchestrator falhar entre os dois, o pedido pode sair duas vezes no CSV.
+- Portal fora do ar custa cerca de 35 segundos por tentativa: é o tempo que a leitura espera antes de desistir.
 - O CSV fica na pasta do usuário. Com mais de um robô, ele precisaria ir para um lugar comum.
 - Erro de sistema aparece só na fila, e pedido repetido ou sem número, só no log do Dispatcher.
 

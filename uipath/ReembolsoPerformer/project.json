@@ -6,7 +6,7 @@
   "dependencies": {
     "UiPath.Excel.Activities": "[2.24.1]",
     "UiPath.System.Activities": "[24.10.5]",
-    "UiPath.UIAutomation.Activities": "[24.10.3]"
+    "UiPath.UIAutomation.Activities": "[26.10.8]"
   },
   "webServices": [],
   "entitiesStores": [],

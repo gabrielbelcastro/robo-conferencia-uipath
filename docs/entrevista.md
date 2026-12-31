@@ -1,7 +1,7 @@
 # Oito perguntas prováveis
 
-As respostas valem para o projeto como está hoje. Enquanto o Performer não rodar, comece por:
-**"o robô que enche a fila já rodou no Orchestrator; o que consulta o portal está compilado e é o próximo passo"**.
+Se perguntarem o que já rodou: **"os dois robôs rodaram de ponta a ponta no Robot e no Orchestrator, com 12 pedidos
+fictícios"**. Só diga que usou o Studio depois de abrir o projeto nele.
 
 ## 1. O que o robô faz?
 
@@ -43,16 +43,17 @@ Consequência: a mesma planilha não roda duas vezes na mesma fila sem apagar os
 ## 7. Como o robô encontra os campos, e o que pode quebrar?
 
 Pelo seletor, que descreve o elemento da tela. Usei os `id` do portal, que não mudam, e escrevi os seletores à mão em
-vez de capturar com **Indicate**. O título da aba muda a cada pedido, então ali o seletor precisa de curinga: `*Portal de Despesas`. O perigo maior é ler a tela do pedido anterior:
+vez de capturar com **Indicate**. O navegador é controlado pelo modo DevTools, que dispensa a extensão do Chrome. O título da aba muda a cada pedido, então ali o seletor precisa de curinga: `*Portal de Despesas`. O perigo maior é ler a tela do pedido anterior:
 por isso o robô abre uma janela nova a cada pedido, fecha no fim e confere se a tela traz o número que ele pesquisou. Se não trouxer, é erro de sistema, nunca "conferido".
 
 ## 8. Como você testou?
 
 A regra fica num arquivo C# que o robô chama. Os testes compilam esse mesmo arquivo e passam a planilha inteira contra o
 portal ligado, inclusive com ele caindo. Nesses testes a fila é imitada em Python. Cinco erros foram plantados de propósito, e os testes acusaram os cinco.
-O analisador e o compilador do UiPath também passam nos dois projetos. O Dispatcher rodou de verdade, e a execução
-mostrou um defeito que os testes não pegaram: a mensagem de repetido vem no idioma do Windows. Falta provar os seletores
-na tela e a nova tentativa, que dependem do Performer rodar.
+O analisador e o compilador do UiPath também passam nos dois projetos. Depois rodei no Robot com a fila de verdade, e a
+execução mostrou três defeitos que nada disso pegou: a mensagem de repetido vinha em português, a extensão do Chrome estava
+desligada e o texto lido na tela não era guardado. Corrigi os três e rodei de novo com a fila vazia: os 12 pedidos
+terminaram como esperado, o 1009 na segunda tentativa e o 1010 em falha depois de três.
 
 ---
 

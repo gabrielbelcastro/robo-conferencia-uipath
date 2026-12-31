@@ -60,6 +60,24 @@ def test_chamadas_entre_fluxos_batem_com_os_argumentos(caminho):
             assert declarados[arg.get(X + "Key")] == (direcao, arg.get(X + "TypeArguments"))
 
 
+def test_atividades_de_tela_guardam_o_que_leem():
+    """Sem Version="V5", o NGetText acha o campo e falha ao guardar o texto. Só apareceu rodando."""
+    raiz = ET.parse(PERFORMER / "Portal/ConsultarPortal.xaml").getroot()
+    tela = [e for e in raiz.iter() if e.tag.rpartition("}")[2] in {"NTypeInto", "NClick", "NGetText"}]
+    assert len(tela) == 6 and {e.get("Version") for e in tela} == {"V5"}
+    leituras = [e.get("TextString") for e in tela if e.tag.endswith("}NGetText")]
+    assert leituras == ["[out_Situacao]", "[out_Matricula]", "[out_Valor]", "[out_Aprovacao]"]
+
+
+def test_navegador_nao_depende_da_extensao():
+    """O modo DevTools existe a partir do pacote 26.10."""
+    raiz = ET.parse(PERFORMER / "Portal/ConsultarPortal.xaml").getroot()
+    cartao = next(e for e in raiz.iter() if e.tag.endswith("}NApplicationCard"))
+    pacotes = json.loads((PERFORMER / "project.json").read_text(encoding="utf-8-sig"))["dependencies"]
+    assert cartao.get("WebDriverMode") == "DevToolsHeadless"
+    assert pacotes["UiPath.UIAutomation.Activities"] == "[26.10.8]"
+
+
 def test_chaves_do_config_existem():
     livro = load_workbook(PERFORMER / "Data/Config.xlsx")
     config = {l[0]: l[1] for aba in ("Settings", "Constants")
