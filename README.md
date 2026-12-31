@@ -6,8 +6,8 @@ compara matrícula, valor e aprovação, e separa o que confere, o que está err
 Tudo é fictício: portal, nomes, matrículas e valores.
 
 > **Situação em 31/12/2026: rodou de ponta a ponta** no UiPath Robot e no Orchestrator. O Dispatcher pôs 12 pedidos na
-> fila e recusou o repetido; o Performer consultou o portal e deu a cada um o desfecho esperado. Rodou pela linha de
-> comando do Robot: os projetos foram analisados e compilados, mas ainda não foram abertos na tela do Studio.
+> fila e recusou o repetido; o Performer consultou o portal e deu a cada um o desfecho esperado. As rodadas completas
+> foram pela linha de comando do Robot; no Studio, os dois projetos abriram sem erro e uma consulta foi depurada.
 
 ## Desenho
 
@@ -66,7 +66,9 @@ python -m pytest -q
 | Analisador e compilação do UiPath | os dois projetos sem erro; pacotes `.nupkg` gerados |
 | Dispatcher no Robot e no Orchestrator | rodou com a fila vazia: 12 enfileirados, 1 repetido, 1 sem número |
 | Performer no Robot e no Orchestrator | rodou duas vezes, uma em cada fila: [15 transações](docs/evidencias/fila-apos-performer.jpg) e o mesmo [resultado.csv](docs/evidencias/resultado.csv) |
-| Abrir, depurar e capturar tela no Studio | **não feito** |
+| Abrir e analisar no Studio | os dois sem erro; [4 avisos no Performer](docs/evidencias/studio-analise-consultar-portal.jpg) e 2 no Dispatcher, todos de boa prática |
+| Depurar `ConsultarPortal.xaml` no Studio | terminou sem erro em 8 segundos; o portal recebeu a pesquisa do `REE-1001` |
+| Capturar alvos de tela com o Indicate | **não feito** |
 
 Nas duas rodadas do Performer: 4 pedidos conferidos, 7 erros de negócio e 1 erro de sistema. O `REE-1009` caiu na primeira
 tentativa e passou na segunda; o `REE-1010` falhou nas três.

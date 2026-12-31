@@ -20,13 +20,17 @@ Feita em 31/12/2026. O resultado sai em `RoboReembolso\resultado.csv`, na pasta 
 
 O Orchestrator apaga os itens da fila depois de 30 dias. As capturas ficam em [evidencias](evidencias/).
 
-## Falta: abrir no Studio
+## No Studio
 
-1. No **UiPath Studio**, abra `uipath/ReembolsoPerformer/project.json`.
-2. Abra `Framework/Process.xaml` e `Portal/ConsultarPortal.xaml` e siga o caminho de um pedido.
-3. Com o portal ligado, rode `Portal/ConsultarPortal.xaml` em **Debug File**, com `in_PortalUrl` = `http://localhost:8765` e
-   `in_Numero` = `REE-1001`.
-4. Refaça um alvo com **Indicate** e compare com o que está escrito.
+Feito em 31/12/2026, numa cópia dos projetos:
+
+1. `uipath/ReembolsoPerformer/project.json` aberto, com `Framework/Process.xaml` e `Portal/ConsultarPortal.xaml` desenhados.
+   **Analyze Project**: 0 erros e 4 avisos.
+2. `Portal/ConsultarPortal.xaml` em **Debug File**, com o portal ligado, `in_PortalUrl` = `http://localhost:8765` e
+   `in_Numero` = `REE-1001` como valores padrão: terminou sem erro em 8 segundos.
+3. `uipath/ReembolsoDispatcher/project.json` aberto. **Analyze Project**: 0 erros e 2 avisos.
+
+Falta refazer um alvo com **Indicate** e comparar com o que está escrito.
 
 Para rodar de novo com a mesma planilha: fila vazia (a referência única recusa os antigos), portal reiniciado (a queda do
 1009 só acontece uma vez) e `resultado.csv` antigo guardado em outro nome.
