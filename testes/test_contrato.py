@@ -123,6 +123,12 @@ def test_seletores_do_robo_existem_no_portal(portal):
     assert re.search(r"<title>[^<]*Portal de Despesas</title>", corpo)
 
 
+def test_dispatcher_reconhece_repetido_pelo_codigo():
+    """O texto do erro muda com o idioma do Windows ("Duplicate Reference" / "Referência Duplicada"); o código não."""
+    fluxo = (Path(__file__).parent.parent / "uipath/ReembolsoDispatcher/Main.xaml").read_text(encoding="utf-8-sig")
+    assert re.findall(r'exception\.Message\.IndexOf\("([^"]+)"', unescape(fluxo)) == ["Error code: 1016"]
+
+
 def test_numero_digitado_nao_vira_html(portal):
     corpo = abrir(portal + "/consulta?numero=" + quote('"><script>alert(1)</script>'))[1]
     assert "<script" not in corpo.lower()

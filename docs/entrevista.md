@@ -1,7 +1,7 @@
 # Oito perguntas prováveis
 
-As respostas valem para o projeto como está hoje. Enquanto o robô não rodar no Studio, comece por:
-**"montei o projeto e testei as partes fora do Studio; a execução no UiPath é o próximo passo"**.
+As respostas valem para o projeto como está hoje. Enquanto o Performer não rodar, comece por:
+**"o robô que enche a fila já rodou no Orchestrator; o que consulta o portal está compilado e é o próximo passo"**.
 
 ## 1. O que o robô faz?
 
@@ -33,8 +33,9 @@ Fica na fila, com o Auto Retry. O REFramework também sabe repetir, mas com fila
 
 ## 6. E se a planilha tiver o mesmo pedido duas vezes?
 
-A fila exige referência única e a referência é o número do pedido. A segunda inclusão volta com "Duplicate Reference".
+A fila exige referência única e a referência é o número do pedido. A segunda inclusão volta com o erro 1016.
 O Dispatcher trata só esse erro, registra o aviso e continua. Qualquer outro erro ele deixa subir, para não esconder falha.
+Na primeira execução ele parou aqui: procurava o texto em inglês, e a mensagem veio em português. Passei a usar o código.
 Consequência: a mesma planilha não roda duas vezes na mesma fila sem apagar os itens antes.
 
 ## 7. Como o robô encontra os campos, e o que pode quebrar?
@@ -47,8 +48,9 @@ por isso o robô confere se a tela traz o número que ele pesquisou. Se não tro
 
 A regra fica num arquivo C# que o robô chama. Os testes compilam esse mesmo arquivo e passam a planilha inteira contra o
 portal ligado, inclusive com ele caindo. Cinco erros foram plantados de propósito, e os testes acusaram os cinco.
-O analisador e o compilador do UiPath também passam nos dois projetos. O que nada disso prova: seletor na tela, fila de
-verdade e execução. Isso só o robô rodando mostra.
+O analisador e o compilador do UiPath também passam nos dois projetos. O Dispatcher rodou de verdade, e a execução
+mostrou um defeito que os testes não pegaram: a mensagem de repetido vem no idioma do Windows. Falta provar os seletores
+na tela e a nova tentativa, que dependem do Performer rodar.
 
 ---
 

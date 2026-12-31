@@ -5,8 +5,8 @@ compara matrícula, valor e aprovação, e separa o que confere, o que está err
 
 Tudo é fictício: portal, nomes, matrículas e valores.
 
-> **Situação: robô não testado no UiPath.** Os dois projetos passam no analisador e compilam nas ferramentas oficiais
-> (Studio Community 27.0), mas nenhum foi executado ainda. O que falta está no [roteiro](docs/roteiro-etapa-b.md).
+> **Situação em 31/12/2026: metade rodou.** O Dispatcher rodou no UiPath Robot e pôs os 12 pedidos na fila do Orchestrator.
+> O Performer, que consulta o portal, **ainda não foi testado no UiPath**. O que falta está no [roteiro](docs/roteiro-etapa-b.md).
 
 ## Desenho
 
@@ -63,9 +63,14 @@ python -m pytest -q
 | Portal no Chrome, em computador e celular | aberto e conferido na tela |
 | Projetos UiPath, fora do Studio | XML, argumentos entre os fluxos, chaves do `Config.xlsx`, campos da fila e expressões VB conferidos por teste |
 | Analisador e compilação do UiPath | os dois projetos sem erro; pacotes `.nupkg` gerados |
-| Seletores na tela, itens na fila e execução | **não testado** |
+| Dispatcher no Robot e no Orchestrator | rodou: [12 itens na fila](docs/evidencias/fila-apos-dispatcher.jpg), repetido e linha sem número só no log |
+| Performer: seletores na tela, nova tentativa e resultado | **não testado** |
 
 Os sete alvos de tela em `Portal/ConsultarPortal.xaml` foram escritos à mão, pelo `id` de cada campo, e não capturados no Studio.
+
+A primeira execução do Dispatcher parou no pedido repetido: ele procurava "Duplicate Reference", e o UiPath em português
+responde "Referência Duplicada". Agora reconhece o código do erro, 1016, que não muda com o idioma.
+
 O preenchimento e o clique usam o modo Simulate, que não mexe no mouse nem no teclado.
 
 ## Origem e licenças

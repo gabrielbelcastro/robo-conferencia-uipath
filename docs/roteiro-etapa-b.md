@@ -7,17 +7,16 @@ O que falta para o robô rodar de verdade. O resultado sai em `RoboReembolso\res
 - Studio, Robot e Assistant Community 27.0 instalados só neste usuário.
 - Pasta `Reembolsos` e fila `ReembolsosParaConferir` criadas, com referência única e duas novas tentativas.
 - Alvos de tela preenchidos; os dois projetos analisados e compilados sem erro.
+- Robô conectado à conta, e Dispatcher executado: 12 itens na fila, o 1001 repetido e a linha sem número só no log.
 
 ## Sua parte
 
-1. **UiPath Assistant** (já aberto): **Sign in**, e confirme no navegador com a mesma conta do Automation Cloud.
-2. **Extensão do Chrome**, no perfil em que o robô vai abrir o portal: em `chrome://extensions`, ligue
-   **UiPath Browser Automation 26.10** e aceite as permissões. O Chrome a deixa desligada até você confirmar.
+**Extensão do Chrome**, no perfil em que o robô vai abrir o portal: em `chrome://extensions`, ligue
+**UiPath Browser Automation 26.10** e aceite as permissões. O Chrome a deixa desligada até você confirmar.
 
 ## Minha parte, depois
 
-1. Ligar o portal, rodar o Dispatcher (12 itens na fila) e o Performer, com os argumentos `in_CaminhoPlanilha`,
-   `in_NomeFila` e `in_PastaFila`.
+1. Ligar o portal e rodar o Performer, com os argumentos `in_OrchestratorQueueName` e `in_OrchestratorQueueFolder`.
 2. Comparar `resultado.csv` e a fila com o esperado:
 
    | Pedidos | Esperado |
@@ -38,4 +37,5 @@ Para rodar de novo com a mesma planilha, apague os itens da fila antes: a refer�
 2. No Orchestrator: **Tenant** → **Access** → **Folder management** → **New Folder** → `Reembolsos` → **Create**.
 3. Na pasta: **Resources** → **Queues** → **Add Queue** → **Create a new queue**. Nome `ReembolsosParaConferir`,
    **Enforce unique references** e **Failed items** marcados, **Max # of retries** em `2`, **Add**.
-4. Siga a **Sua parte** acima e rode os dois projetos, com o portal ligado.
+4. No **UiPath Assistant**, **Sign in** com a conta do Automation Cloud. Depois siga a **Sua parte** acima.
+5. Ligue o portal e rode o Dispatcher (`in_CaminhoPlanilha`, `in_NomeFila`, `in_PastaFila`) e o Performer.
